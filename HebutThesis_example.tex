@@ -1,50 +1,56 @@
 %######################################################################################################
 %   HEBUT-Thesis：河北工业大学本科学位论文模板
-%   2024/03/30 v1.0.0
+%   2026/06 v2.0.0
 %
 %   重要提示：
-%   1. 本模版参考自2024年官方发布的《毕业设计说明书格式模版（统招）》《毕业设计论文格式模版（统招）》
+%   1. 本模版参考自2026年官方发布的《毕业设计说明书格式模版》《毕业设计论文格式模版》
 %   2. 使用前请仔细阅读README
-%   3. 使用、修改、发布本文档类请务必遵循LaTeX Project Public License和Creative Commons Public License4.0
-%   4. 如有疑问github/LiuPeng-NGP/HEBUT-Thesis中Discussions栏提问或联系作者@LiuPeng-NGP、@666666tttt
+%   3. 使用、修改、发布本文档类请务必遵循LaTeX Project Public License和Creative Commons Public License 4.0
+%   4. 如有疑问请见GitHub Discussions或联系作者
 %#######################################################################################################
+\documentclass[thesis]{hebutthesis}
+% design = 毕业设计说明书，thesis = 毕业论文
 
-%######################################################################################################
-%   HEBUT-Thesis-2025：河北工业大学本科学位论文模板
-%
-%   重要提示：
-%   1. 本模版参考自2025年官方发布的《毕业设计说明书格式模版（统招）》《毕业设计论文格式模版（统招）》
-%   2. 本模板由@LiuPeng-NGP、@666666tttt的HEBUT-Thesis模板修改而来，未改变大体结构，仅修改了部分细节
-%   
-%#######################################################################################################
-
-\documentclass[design]{hebutthesis}
-% 使用hebutthesis文档类，design表示毕业设计说明书，若为毕业论文，请将design换成thesis
 \begin{document}
 
-\pdfbookmark[section]{论文标题}{cover}  %在生成的PDF文档中创建书签
-\input{document/cover}      %插入封面
-\pdfbookmark[section]{摘要}{abstract}
-\input{document/abstract}   %插入摘要
-\clearpage                  %结束当前页，并将所有未处理的浮动体（如表格和图形）输出到下一页。
-\pdfbookmark[section]{\contentsname}{contents}  
-\tableofcontents            %自动生成目录
-% \listoffigures            %自动生成图片目录
-% \listoftables             %自动生成表格目录
+% ---- 封面 ----
+\input{document/cover}
 
-% 正文部分
-\input{document/chap01}     %插入章节一
+% ---- 原创性声明和版权使用授权说明 ----
+\input{document/statement}
+
+% ---- 中英文摘要 ----
+\frontmatterpagenumbering
+\input{document/abstract}
+
+% ---- 目录 ----
+\pdfbookmark[section]{\contentsname}{contents}
+\tableofcontents
+\cleardoublepage
+
+% ---- 正文 ----
+\bodymatterpagenumbering
+
+\input{document/chap01}
 \input{document/chap02}
 \input{document/chap03}
 \input{document/chap04}
-\input{document/conclusion}             %插入结论
-\addcontentsline{toc}{chapter}{结论}     %比如 \chapter{绪论} 的命令无法自动添加到目录，要手动将此条目添加到目录
 
-% 其他部分
-\input{document/bibliography}           %插入参考文献,用的第三方包包括此包，所以不用手动添加到目录
-\input{document/acknowledgments}        %插入致谢
-\addcontentsline{toc}{chapter}{致谢}     %手动添加到目录
-\appendix                               %标记文档中附录部分的开始
-\input{document/appendix}               %插入附录
+% ---- 结论 ----
+\input{document/conclusion}
+
+% ---- 参考文献 ----
+\input{document/bibliography}
+
+% ---- 附录 ----
+\appendix
+\input{document/appendix}
+
+% ---- 攻读学位期间所取得的相关科研成果 ----
+\input{document/achievements}
+
+% ---- 致谢 ----
+\input{document/acknowledgments}
+
 
 \end{document}
