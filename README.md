@@ -103,157 +103,10 @@ VScode网址：https://code.visualstudio.com/
 
 在上栏点击“文件”-“打开文件夹”（若已打开文件请关闭文件夹），选择解压后的“HEBUT-Thesis-某一版本号”文件夹，比如“HEBUT-Thesis-1.0.0”，打开后双击HebutThesis_example.tex文件。
 
-配置json文件：
-点击F1键（有些笔记本电脑需要fn+F1），搜索“首选项：打开用户设置（JSON）”，双击打开以下文件：
-![alt text](READMEFigures/readme4.png)
-
-在大括号**内部**插入以下内容：
-```
-    "latex-workshop.latex.tools": [
-        {
-            "name": "latexmk",
-            "command": "latexmk",
-            "args": [
-                "-xelatex",
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "%DOC%"
-            ]
-        },
-
-        {
-            "name": "latexmk",
-            "command": "latexmk",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "-pdf",
-                "-outdir=%OUTDIR%",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "lualatexmk",
-            "command": "latexmk",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "-lualatex",
-                "-outdir=%OUTDIR%",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "xelatexmk",
-            "command": "latexmk",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "-xelatex",
-                "-outdir=%OUTDIR%",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "latexmk_rconly",
-            "command": "latexmk",
-            "args": [
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "pdflatex",
-            "command": "pdflatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "%DOC%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "bibtex",
-            "command": "bibtex",
-            "args": [
-                "%DOCFILE%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "rnw2tex",
-            "command": "Rscript",
-            "args": [
-                "-e",
-                "knitr::opts_knit$set(concordance = TRUE); knitr::knit('%DOCFILE_EXT%')"
-            ],
-            "env": {}
-        },
-        {
-            "name": "jnw2tex",
-            "command": "julia",
-            "args": [
-                "-e",
-                "using Weave; weave(\"%DOC_EXT%\", doctype=\"tex\")"
-            ],
-            "env": {}
-        },
-        {
-            "name": "jnw2texminted",
-            "command": "julia",
-            "args": [
-                "-e",
-                "using Weave; weave(\"%DOC_EXT%\", doctype=\"texminted\")"
-            ],
-            "env": {}
-        },
-        {
-            "name": "pnw2tex",
-            "command": "pweave",
-            "args": [
-                "-f",
-                "tex",
-                "%DOC_EXT%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "pnw2texminted",
-            "command": "pweave",
-            "args": [
-                "-f",
-                "texminted",
-                "%DOC_EXT%"
-            ],
-            "env": {}
-        },
-        {
-            "name": "tectonic",
-            "command": "tectonic",
-            "args": [
-                "--synctex",
-                "--keep-logs",
-                "%DOC%.tex"
-            ],
-            "env": {}
-        }
-    ],
-    //原来的
-    "files.autoSave": "onFocusChange",
-    "editor.fontSize": 16,
-    "window.systemColorTheme": "dark",
-    "security.workspace.trust.untrustedFiles": "open"
-
-```
-按下Ctrl+S保存文件
+项目已自带 `.vscode/` 配置，无需再手动复制 JSON：
+- `.vscode/extensions.json`：推荐安装 LaTeX Workshop 与 Markdown All in One；
+- `.vscode/settings.json`：默认构建配方为 XeLaTeX → Biber → XeLaTeX × 2，保存时自动编译，并保留了 `latexmk (xelatex + biber)` 备用配方；
+- 打开项目后按提示安装推荐扩展，并允许工作区配置即可。
 
 点击HebutThesis_example.tex文件，点击右上角绿色按键
 
@@ -304,6 +157,7 @@ VScode网址：https://code.visualstudio.com/
 ## 常见问题
 
 
+* 若文末参考文献为空，通常是只运行了一次 XeLaTeX。请使用 `latexmk -xelatex HebutThesis_example.tex` 完整编译，或手动执行 XeLaTeX → Biber → XeLaTeX → XeLaTeX。
 * 先到[GitHub Discussions](https://github.com/LiuPeng-NGP/HEBUT-Thesis/discussions)搜索已有讨论，如果没有则提出新的问题
 * 如果仍有疑问，可加QQ群：917157946
 
