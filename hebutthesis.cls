@@ -77,6 +77,8 @@
 \newcommand{\titletwo}[1]{\def\hebutthesis@titletwo{#1}}
 \newcommand{\deletetitletwo}[1]{\def\hebutthesis@deletetitletwo{#1}}
 \newcommand{\englishtitle}[1]{\def\hebutthesis@englishtitle{#1}}
+\def\hebutthesis@deleteenglishtitle{0}
+\newcommand{\deleteenglishtitle}[1]{\def\hebutthesis@deleteenglishtitle{#1}}
 \renewcommand{\author}[1]{\def\hebutthesis@author{#1}}
 \newcommand{\studentID}[1]{\def\hebutthesis@studentID{#1}}
 \newcommand{\college}[1]{\def\hebutthesis@college{#1}}
@@ -110,8 +112,10 @@
   }
   \if@isdesign
     \def\doctype{毕业论文}
+    \def\doctitle{毕\hspace{0.3em}业\hspace{0.3em}论\hspace{0.3em}文}
   \else
     \def\doctype{毕业设计说明书}
+    \def\doctitle{毕业设计说明书}
   \fi
   \begin{titlepage}
     \hfuzz=210pt
@@ -125,7 +129,7 @@
         {}%
       \vskip 48pt
 
-      {\fontsize{42}{0}\heiti\doctype}
+      {\fontsize{42}{0}\heiti\doctitle}
 
       \vskip 48pt
       \renewcommand\arraystretch{1.8}
@@ -138,9 +142,11 @@
             \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@titletwo}} \\
           }
         \ifdef{\hebutthesis@englishtitle}
-          { &
-            \rmfamily\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@englishtitle}} \\
-          }
+          {\ifthenelse{\equal{\hebutthesis@deleteenglishtitle}{1}}
+            {}
+            { &
+              \rmfamily\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@englishtitle}} \\
+            }}
           {}
         \songti\zihao{4}{学\qquad \qquad \quad 院：} &
         \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@college}} \\
@@ -362,6 +368,7 @@
 % "目录" 黑体小二号, 之间空两个汉字符, 上下各空一行
 \renewcommand{\cfttoctitlefont}{\hfil\heiti\zihao{-2}}
 \renewcommand{\contentsname}{目\ \ \ \ \ \ \ 录}
+\renewcommand{\cftdotsep}{1.5}
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
 % 章目录: 黑体小四号
 \renewcommand{\cftchapfont}{\heiti\zihao{-4}}

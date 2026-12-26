@@ -81,7 +81,8 @@ Formatting is in the `.cls`; `.tex` files contain only user content.
 \setyear{2027}                       \logo{figures/logo.png}
 \titleone{中文标题}                   \titletwo{第二行}（\deletetitletwo{1}隐藏）
 \headertitle{页眉短标题}              % 可选；缺省使用中文标题
-\englishtitle{English Title}         \author{姓名}    \studentID{学号}
+\englishtitle{English Title}         \deleteenglishtitle{0|1}
+\author{姓名}                        \studentID{学号}
 \college{学院}                        \major{专业}    \classname{班级}
 \supervisor{姓名（工号） 职称}         \hasExternalMentor{0|1}
 \externalMentor{姓名 职称}            \hasCooperationUnit{0|1}
