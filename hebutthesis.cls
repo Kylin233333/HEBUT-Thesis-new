@@ -74,9 +74,13 @@
 \newcommand{\studentID}[1]{\def\hebutthesis@studentID{#1}}
 \newcommand{\college}[1]{\def\hebutthesis@college{#1}}
 \newcommand{\major}[1]{\def\hebutthesis@major{#1}}
+\newcommand{\classname}[1]{\def\hebutthesis@classname{#1}}
 \newcommand{\supervisor}[1]{\def\hebutthesis@supervisor{#1}}
 \newcommand{\externalMentor}[1]{\def\hebutthesis@externalMentor{#1}}
 \newcommand{\hasExternalMentor}[1]{\def\hebutthesis@hasExternalMentor{#1}}
+\newcommand{\cooperationUnit}[1]{\def\hebutthesis@cooperationUnit{#1}}
+\newcommand{\hasCooperationUnit}[1]{\def\hebutthesis@hasCooperationUnit{#1}}
+% 2026 版“评阅者”字段已从封面移除，保留命令以兼容旧文档
 \newcommand{\reviewer}[1]{\def\hebutthesis@reviewer{#1}}
 \newcommand{\hebutThesisTime}[1]{\def\hebutthesis@hebutThesisTime{#1}}
 \newcommand{\setyear}[1]{\def\theyear{#1}}
@@ -127,14 +131,16 @@
           }
         \ifdef{\hebutthesis@englishtitle}
           { &
-            \bfseries\zihao{2}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@englishtitle}} \\
+            \rmfamily\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@englishtitle}} \\
           }
           {}
         \songti\zihao{4}{学\qquad \qquad \quad 院：} &
         \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@college}} \\
         \songti\zihao{4}{专\qquad \qquad \quad 业：} &
         \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@major}} \\
-        \songti\zihao{4}{作\qquad \qquad \quad 者：} &
+        \songti\zihao{4}{班\qquad \qquad \quad 级：} &
+        \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@classname}} \\
+        \songti\zihao{4}{学\qquad \qquad \quad 生：} &
         \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@author\qquad\hebutthesis@studentID}} \\
         \songti\zihao{4}{指\quad 导\quad 教\quad 师：} &
         \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@supervisor}} \\
@@ -146,8 +152,14 @@
             {}
           }
           {}
-        \songti\zihao{4}{评\qquad 阅\qquad 者：} &
-        \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@reviewer}} \\
+        \ifdef{\hebutthesis@hasCooperationUnit}
+          {\ifthenelse{\equal{\hebutthesis@hasCooperationUnit}{1}}
+            {\songti\zihao{4}{合\quad 作\quad 单\quad 位：} &
+             \kaishu\zihao{4}\uline{\makebox[\coverboxwidth][c]{\hebutthesis@cooperationUnit}} \\
+            }
+            {}
+          }
+          {}
       \end{tabular}
 
       \vspace*{\fill}
@@ -176,15 +188,18 @@
   \songti\zihao{-4}
   \if@isdesign
     本人郑重声明：所呈交的毕业论文，是本人在导师指导下，进行研究工作所取得的成果。
-    除文中已经注明引用的内容外，本论文不包含任何他人或集体已经发表的作品内容，也不
-    包含本人为获得其他学位而使用过的材料。对本论文所涉及的研究工作做出贡献的其他个
-    人或集体，均已在文中以明确方式标明。本毕业论文原创性声明的法律责任由本人承担。
+    除文中已经注明引用的内容外，本毕业论文不包含任何他人或集体已经发表的作品内容，
+    也不包含本人为获得其他学位而使用过的材料。对本毕业论文所涉及的研究工作做出贡献
+    的其他个人或集体，均已在文中以明确方式标明。本人承诺使用生成式人工智能工具时，
+    严格遵守允许使用范围及要求以及禁止使用场景，确保最终学术成果的原创性和学术诚信，
+    不存在学术不端行为。本毕业论文原创性声明的法律责任由本人承担。
   \else
     本人郑重声明：所呈交的毕业设计说明书，是本人在导师指导下，进行研究工作所取得的
     成果。除文中已经注明引用的内容外，本设计不包含任何他人或集体已经发表的作品内容，
     也不包含本人为获得其他学位而使用过的材料。对本设计所涉及的研究工作做出贡献的其
-    他个人或集体，均已在文中以明确方式标明。本毕业设计说明书原创性声明的法律责任由
-    本人承担。
+    他个人或集体，均已在文中以明确方式标明。本人承诺使用生成式人工智能工具时，严格
+    遵守允许使用范围及要求以及禁止使用场景，确保最终学术成果的原创性和学术诚信，不
+    存在学术不端行为。本毕业设计说明书原创性声明的法律责任由本人承担。
   \fi
 
   \vspace{2\baselineskip}
@@ -198,7 +213,7 @@
     \if@isdesign
       关于毕业论文版权使用授权的说明
     \else
-      关于毕业设计说明书版权使用授权的说明
+      关于毕业设计（论文）版权使用授权的说明
     \fi}
   \end{center}
   \vspace{\baselineskip}
@@ -207,20 +222,21 @@
   \songti\zihao{-4}
   \if@isdesign
     本人完全了解河北工业大学关于收集、保存、使用毕业论文的以下规定：本科生在校攻读
-    学位期间毕业论文工作的知识产权单位属河北工业大学，学校有权采用影印、缩印、扫描、
-    数字化或其它手段保存毕业论文；学校有权提供本论文全文或者部分内容的阅览服务；学
-    校有权将毕业论文的全部或部分内容编入有关数据库进行检索、交流；学校有权向国家有
-    关部门或者机构送交毕业论文的复印件和电子版。
+    学位期间毕业设计（论文）工作的知识产权单位属河北工业大学，学校有权采用影印、缩
+    印、扫描、数字化或其它手段保存毕业论文；学校有权提供毕业设计（论文）全文或者部
+    分内容的阅览服务；学校有权将毕业论文的全部或部分内容编入有关数据库进行检索、交
+    流；学校有权向国家有关部门或者机构送交毕业论文的复印件和电子版。
 
     （保密的毕业论文在解密后适用本授权说明）
   \else
-    本人完全了解河北工业大学关于收集、保存、使用毕业设计说明书的以下规定：本科生在
-    校攻读学位期间毕业设计工作的知识产权单位属河北工业大学，学校有权采用影印、缩印、
-    扫描、数字化或其它手段保存毕业设计说明书；学校有权提供本设计全文或者部分内容的
-    阅览服务；学校有权将毕业设计说明书的全部或部分内容编入有关数据库进行检索、交流；
-    学校有权向国家有关部门或者机构送交毕业设计说明书的复印件和电子版。
+    本人完全了解河北工业大学关于收集、保存、使用毕业设计（论文）的以下规定：本科生
+    在校攻读学位期间毕业设计（论文）工作的知识产权单位属河北工业大学，学校有权采用
+    影印、缩印、扫描、数字化或其它手段保存毕业设计（论文）；学校有权提供本设计全文
+    或者部分内容的阅览服务；学校有权将毕业设计（论文）的全部或部分内容编入有关数据
+    库进行检索、交流；学校有权向国家有关部门或者机构送交毕业设计（论文）的复印件和
+    电子版。
 
-    （保密的毕业设计说明书在解密后适用本授权说明）
+    （保密的毕业设计（论文）在解密后适用本授权说明）
   \fi
 
   \vspace{2\baselineskip}
