@@ -83,6 +83,7 @@
 % 2026 版“评阅者”字段已从封面移除，保留命令以兼容旧文档
 \newcommand{\reviewer}[1]{\def\hebutthesis@reviewer{#1}}
 \newcommand{\hebutThesisTime}[1]{\def\hebutthesis@hebutThesisTime{#1}}
+\newcommand{\headertitle}[1]{\def\hebutthesis@headertitle{#1}}
 \newcommand{\setyear}[1]{\def\theyear{#1}}
 
 % ---- Cover page (写作指南 1.3.1, 论文.md/设计说明书.md 封面) ----
@@ -169,10 +170,25 @@
   \restoregeometry
 }
 
+% ---- 页眉文本 (写作指南 1.2.3) ----
+\newcommand{\hebutthesis@runhead}{%
+  \songti\zihao{5}{\theyear}届本科\doctype
+}
+\newcommand{\hebutthesis@headertitletext}{%
+  \ifdef{\hebutthesis@headertitle}
+    {\hebutthesis@headertitle}
+    {\hebutthesis@titleone
+     \ifdef{\hebutthesis@deletetitletwo}
+       {\ifthenelse{\equal{\hebutthesis@deletetitletwo}{1}}
+          {}
+          {\ifdef{\hebutthesis@titletwo}{\quad\hebutthesis@titletwo}{}}}
+       {\ifdef{\hebutthesis@titletwo}{\quad\hebutthesis@titletwo}{}}}
+}
+
 % ---- 原创性声明 & 版权使用授权说明 (写作指南 1.3.2) ----
 \fancypagestyle{statement}{%
   \fancyhf{}
-  \fancyhead[C]{\songti\zihao{5}河北工业大学{\theyear}届本科\doctype}
+  \fancyhead[C]{\hebutthesis@runhead}
   \renewcommand{\headrulewidth}{0.5pt}
 }
 
@@ -256,22 +272,24 @@
 
 \fancypagestyle{frontmatter}{%
   \fancyhf{}
-  \fancyhead[C]{\songti\zihao{5}河北工业大学{\theyear}届本科\doctype}
+  \fancyhead[C]{\hebutthesis@runhead}
   \fancyfoot[RO,LE]{\zihao{5}\thepage}
   \renewcommand{\headrulewidth}{0.5pt}
 }
 
 \fancypagestyle{bodymatter}{%
   \fancyhf{}
-  \fancyhead[C]{\songti\zihao{5}河北工业大学{\theyear}届本科\doctype}
+  \fancyhead[CE]{\songti\zihao{5}\hebutthesis@headertitletext}
+  \fancyhead[CO]{\hebutthesis@runhead}
   \fancyfoot[RO,LE]{\zihao{5}-\thepage-}
   \renewcommand{\headrulewidth}{0.5pt}
 }
 
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[C]{\songti\zihao{5}河北工业大学{\theyear}届本科\doctype}
-  \fancyfoot[RO,LE]{\zihao{5}\thepage}
+  \fancyhead[CE]{\songti\zihao{5}\hebutthesis@headertitletext}
+  \fancyhead[CO]{\hebutthesis@runhead}
+  \fancyfoot[RO,LE]{\zihao{5}-\thepage-}
   \renewcommand{\headrulewidth}{0.5pt}
 }
 
@@ -285,7 +303,8 @@
   \pagenumbering{arabic}
   \fancypagestyle{plain}{%
     \fancyhf{}
-    \fancyhead[C]{\songti\zihao{5}河北工业大学{\theyear}届本科\doctype}
+    \fancyhead[CE]{\songti\zihao{5}\hebutthesis@headertitletext}
+    \fancyhead[CO]{\hebutthesis@runhead}
     \fancyfoot[RO,LE]{\zihao{5}-\thepage-}
     \renewcommand{\headrulewidth}{0.5pt}
   }
@@ -338,14 +357,14 @@
 % 章目录: 黑体小四号
 \renewcommand{\cftchapfont}{\heiti\zihao{-4}}
 \renewcommand{\cftchappagefont}{\zihao{-4}}
-% 一级标题: 宋体小四号, 左缩进2字符
+% 一级标题: 宋体小四号, 左缩进1字符
 \renewcommand{\cftsecfont}{\songti\zihao{-4}}
 \renewcommand{\cftsecpagefont}{\zihao{-4}}
-\setlength{\cftsecindent}{2em}
-% 二级标题: 宋体小四号, 左缩进4字符
+\setlength{\cftsecindent}{1em}
+% 二级标题: 宋体小四号, 左缩进2字符
 \renewcommand{\cftsubsecfont}{\songti\zihao{-4}}
 \renewcommand{\cftsubsecpagefont}{\zihao{-4}}
-\setlength{\cftsubsecindent}{4em}
+\setlength{\cftsubsecindent}{2em}
 % 不体现三级标题
 \setcounter{tocdepth}{2}
 \setlength{\cftbeforechapskip}{0.1pt}
@@ -416,16 +435,20 @@
   \fangsong\zihao{-4}\setstretch{1.25}
 }{}
 
-% ---- 攻读学位期间所取得的相关科研成果 (写作指南 1.3.10) ----
+% ---- 与毕业设计（论文）相关的成果 (写作指南 1.3.10) ----
+\newcommand{\hebutthesis@achievementtitle}{%
+  \if@isdesign 与毕业论文相关的成果\else 与毕业设计相关的成果\fi
+}
+
 \newenvironment{achievements}{%
-  \chapter*{攻读学位期间所取得的相关科研成果}
-  \addcontentsline{toc}{chapter}{攻读学位期间所取得的相关科研成果}
+  \chapter*{\hebutthesis@achievementtitle}
+  \addcontentsline{toc}{chapter}{\hebutthesis@achievementtitle}
   \zihao{5}\setstretch{1.25}
 }{}
 
 \newcommand{\achievementcategory}[1]{%
   \par\vspace{6pt}
-  {\textbf\songti\zihao{-4}#1}
+  {\songti\bfseries\zihao{-4}#1}
   \par\vspace{3pt}
 }
 
