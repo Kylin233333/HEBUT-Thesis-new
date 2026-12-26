@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-LaTeX thesis template for Hebei University of Technology (HEBUT) undergraduate theses (毕业论文) and design specifications (毕业设计说明书), conforming to the 2026 official guidelines in `校方模板及说明/`.
+LaTeX thesis template for Hebei University of Technology (HEBUT) undergraduate theses (毕业论文) and design specifications (毕业设计说明书), conforming to the 2027 official guidelines in `校方模板及说明/`.
 
 ## Build
 
@@ -42,18 +42,18 @@ Key formatting encoded in the class:
 | Section | 黑体 三号, left, 段前段后12bp |
 | Subsection | 宋体 四号 bold, left, 段前段后6bp |
 | Subsubsection | 宋体 小四, left, 段前段后6bp |
-| Header | 宋体 五号 centered, all pages except cover |
+| Header | 宋体 五号 centered; from statement onward; front matter + body odd pages show `2027届本科...`, body even pages show thesis/design title |
 | Footer | Times New Roman 五号 outer; Roman (i,ii,iii) in front matter, `-1-` format in body |
-| References | biblatex + biber, GB/T 7714-2015 |
+| References | biblatex + biber, GB/T 7714-2025 (requires TeX Live 2026+) |
 
-Page styles defined: `frontmatter` (Roman, header, no dash), `bodymatter` (header, `-\thepage-` footer), `plain` (redefined by `\bodymatterpagenumbering` to match bodymatter), `statement` (header, no page number).
+Page styles defined: `frontmatter` (Roman, type-name header, no dash), `bodymatter` (odd pages type-name header, even pages title header, `-\thepage-` footer), `plain` (redefined by `\bodymatterpagenumbering` to match bodymatter), `statement` (type-name header, no page number).
 
 ### Entry point: `HebutThesis_example.tex`
 
 ```
 cover → statement → \frontmatterpagenumbering → abstract → TOC →
 \cleardoublepage → \bodymatterpagenumbering → chap01–04 →
-conclusion → bibliography → achievements → acknowledgments → appendix
+conclusion → bibliography → appendix → achievements → acknowledgments
 ```
 
 ### `document/` — content files
@@ -68,23 +68,25 @@ Formatting is in the `.cls`; `.tex` files contain only user content.
 | `chap01–04.tex` | Body chapters | standard `\chapter`, `\section`, etc. |
 | `conclusion.tex` | Conclusion | `\makeconclusion` |
 | `bibliography.tex` | Boilerplate | `\printbibliography` |
-| `achievements.tex` | Research outputs | `achievements` env, `\achievementcategory{title}` |
+| `achievements.tex` | Research outputs (type-specific 2027 heading) | `achievements` env, `\achievementcategory{title}` |
 | `acknowledgments.tex` | Thanks | `acknowledgments` env (sets 仿宋 小四) |
 | `appendix.tex` | Appendix | standard `\chapter` after `\appendix` |
 
 ### Cover metadata fields
 
 ```latex
-\setyear{2026}                       \logo{figures/logo.png}
+\setyear{2027}                       \logo{figures/logo.png}
 \titleone{中文标题}                   \titletwo{第二行}（\deletetitletwo{1}隐藏）
+\headertitle{页眉短标题}              % 可选；缺省使用中文标题
 \englishtitle{English Title}         \author{姓名}    \studentID{学号}
-\college{学院}                        \major{专业}
-\supervisor{姓名 职称}                \hasExternalMentor{0|1}
-\externalMentor{姓名 职称}            \reviewer{姓名 职称}
-\hebutThesisTime{二○二六年六月三日}    % 中文数字小写
+\college{学院}                        \major{专业}    \classname{班级}
+\supervisor{姓名（工号） 职称}         \hasExternalMentor{0|1}
+\externalMentor{姓名 职称}            \hasCooperationUnit{0|1}
+\cooperationUnit{合作单位}            % 无合作单位时不显示
+\hebutThesisTime{二○二七年六月三日}    % 中文数字小写
 ```
 
-Cover text box width is fixed via `\coverboxwidth` (24em at 四号) to keep the English title (二号 bold) from overflowing.
+`\reviewer` is retained as a deprecated no-op for 2026 documents; the cover no longer displays 评阅者. Cover text box width is fixed via `\coverboxwidth` (24em at 四号); the English title uses 四号 Times New Roman.
 
 ### Project fonts
 
