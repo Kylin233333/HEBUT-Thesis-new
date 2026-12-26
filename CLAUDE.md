@@ -54,8 +54,9 @@ Page styles defined: `frontmatter` (Roman, type-name header, no dash), `bodymatt
 ### Entry point: `HebutThesis_example.tex`
 
 ```
-cover → statement → \frontmatterpagenumbering → abstract → TOC →
-\cleardoublepage → \bodymatterpagenumbering → chap01–04 →
+cover → statement → \frontmatterpagenumbering →
+CN abstract (odd) → EN abstract (odd) → TOC (odd) →
+\bodymatterpagenumbering → chap01–04 →
 conclusion → bibliography → appendix → achievements → acknowledgments
 ```
 
@@ -67,7 +68,8 @@ Formatting is in the `.cls`; `.tex` files contain only user content.
 |------|---------|------|
 | `cover.tex` | Metadata fields + `\maketitle` | — |
 | `statement.tex` | Boilerplate | `\originalstatement` |
-| `abstract.tex` | CN/EN abstract text | `cnabstract`/`enabstract` envs, `\cnkeywords`/`\enkeywords` |
+| `abstract_cn.tex` | CN abstract text (starts on odd page) | `cnabstract`, `\cnkeywords` |
+| `abstract_en.tex` | EN abstract text (starts on odd page) | `enabstract`, `\enkeywords` |
 | `chap01–04.tex` | Body chapters | standard `\chapter`, `\section`, etc. |
 | `conclusion.tex` | Conclusion | `\makeconclusion` |
 | `bibliography.tex` | Boilerplate | `\printbibliography` |

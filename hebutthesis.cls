@@ -436,18 +436,17 @@
   \vspace{\baselineskip}
   \setlength{\parindent}{2em}
 }{%
-  \clearpage
+  \cleardoublepage
 }
 
 \newenvironment{enabstract}{%
-  \clearpage
   \vspace*{\baselineskip}
   \begin{center}
     {\zihao{-2}ABSTRACT}
   \end{center}
   \vspace{\baselineskip}
 }{%
-  \clearpage
+  \cleardoublepage
 }
 
 \newcommand{\cnkeywords}[1]{%
