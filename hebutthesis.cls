@@ -7,7 +7,6 @@
 \RequirePackage[paperwidth=21cm, paperheight=29.7cm,
                 top=34mm, bottom=25mm,
                 left=27mm, right=27mm,
-                bindingoffset=5mm,
                 headheight=15pt, headsep=18pt,
                 footskip=14pt]{geometry}
 
@@ -30,7 +29,8 @@
 \RequirePackage{fancyhdr}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage[font=small]{caption}
-\RequirePackage[backend=biber, style=gb7714-2025, sorting=none]{biblatex}
+\RequirePackage{bicaption}
+\RequirePackage[backend=biber, style=gb7714-2025, sorting=none, gbalign=left]{biblatex}
 \RequirePackage{parskip}
 \RequirePackage{subfig}
 \RequirePackage[export]{adjustbox}
@@ -41,6 +41,10 @@
 \RequirePackage{etoolbox}
 \RequirePackage{setspace}
 \RequirePackage{fontspec}
+% 公式字体采用 Times 风格，对应写作指南中的 Times New Roman 要求
+\RequirePackage{newtxmath}
+\RequirePackage{pifont}
+\RequirePackage[perpage]{footmisc}
 
 % ---- Fonts ----
 \setmainfont{Times New Roman}
@@ -54,6 +58,9 @@
 \renewcommand{\songti}{\CJKfamily{TheSongTi}}
 
 \addbibresource{bibliography.bib}
+\renewcommand*{\bibfont}{\linespread{1.25}\zihao{5}\selectfont}
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibparsep}{0pt}
 \allowdisplaybreaks
 \DeclareMathOperator*{\argmax}{arg\ max\ }
 \DeclareMathOperator*{\argmin}{arg\ min\ }
@@ -192,16 +199,18 @@
   \renewcommand{\headrulewidth}{0.5pt}
 }
 
+\newlength{\hebutthesis@oldbaselineskip}
 \newcommand{\originalstatement}{%
+  \setlength{\hebutthesis@oldbaselineskip}{\baselineskip}%
   \thispagestyle{statement}
-  \vspace*{12pt}
+  \vspace*{20bp}
   \begin{center}
     {\bfseries\songti\zihao{3}原创性声明}
   \end{center}
-  \vspace{\baselineskip}
+  \vspace{20bp}
 
-  \setlength{\baselineskip}{20bp}
   \songti\zihao{-4}
+  \setlength{\baselineskip}{20bp}
   \if@isdesign
     本人郑重声明：所呈交的毕业论文，是本人在导师指导下，进行研究工作所取得的成果。
     除文中已经注明引用的内容外，本毕业论文不包含任何他人或集体已经发表的作品内容，
@@ -232,10 +241,10 @@
       关于毕业设计（论文）版权使用授权的说明
     \fi}
   \end{center}
-  \vspace{\baselineskip}
+  \vspace{20bp}
 
-  \setlength{\baselineskip}{20bp}
   \songti\zihao{-4}
+  \setlength{\baselineskip}{20bp}
   \if@isdesign
     本人完全了解河北工业大学关于收集、保存、使用毕业论文的以下规定：本科生在校攻读
     学位期间毕业设计（论文）工作的知识产权单位属河北工业大学，学校有权采用影印、缩
@@ -263,6 +272,7 @@
     导师签名：\hspace{8em}日期：\hspace{2em}年\hspace{2em}月\hspace{2em}日
   \end{center}
   \cleardoublepage
+  \setlength{\baselineskip}{\hebutthesis@oldbaselineskip}%
 }
 
 % ---- Page styles ----
@@ -287,9 +297,8 @@
 
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[CE]{\songti\zihao{5}\hebutthesis@headertitletext}
-  \fancyhead[CO]{\hebutthesis@runhead}
-  \fancyfoot[RO,LE]{\zihao{5}-\thepage-}
+  \fancyhead[C]{\hebutthesis@runhead}
+  \fancyfoot[RO,LE]{\zihao{5}\thepage}
   \renewcommand{\headrulewidth}{0.5pt}
 }
 
@@ -367,6 +376,8 @@
 \setlength{\cftsubsecindent}{2em}
 % 不体现三级标题
 \setcounter{tocdepth}{2}
+\setlength{\cftbeforetoctitleskip}{18bp}
+\setlength{\cftaftertoctitleskip}{18bp}
 \setlength{\cftbeforechapskip}{0.1pt}
 \setlength{\cftbeforesecskip}{0.1pt}
 \setlength{\cftbeforesubsecskip}{0.1pt}
@@ -375,9 +386,36 @@
 \parskip=0pt
 \setlength{\parindent}{2em}
 
+% ---- Footnote setup (写作指南 1.3.5.3) ----
+\newcommand{\hebutthesis@fnmark}[1]{%
+  \ifnum#1>0\relax
+    \ifnum#1<21\relax
+      \ding{\numexpr171+#1\relax}%
+    \else
+      \arabic{#1}%
+    \fi
+  \fi
+}
+\renewcommand{\thefootnote}{\hebutthesis@fnmark{\value{footnote}}}
+\long\def\@makefntext#1{%
+  \parindent=0pt
+  \noindent
+  \begingroup
+    \setstretch{1.0}\zihao{-5}\selectfont
+    \@thefnmark\hspace{0.5em}#1%
+  \endgroup
+}
+
 % ---- Caption setup (写作指南 1.3.6, 1.3.7) ----
-\captionsetup[table]{labelsep=space}
-\captionsetup[figure]{labelsep=space}
+\captionsetup[table]{labelsep=quad}
+\captionsetup[figure]{labelsep=quad}
+\captionsetup[bi-first]{labelsep=quad}
+\captionsetup[bi-second]{labelsep=quad}
+\captionsetup[figure][bi-second]{name=Figure}
+\captionsetup[table][bi-second]{name=Table}
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{1pt}
+\AtBeginEnvironment{table}{\zihao{5}}
 
 % ---- Float names ----
 \floatname{algorithm}{算法}
@@ -398,7 +436,7 @@
   \clearpage
   \vspace*{\baselineskip}
   \begin{center}
-    {\bfseries\zihao{-2}ABSTRACT}
+    {\zihao{-2}ABSTRACT}
   \end{center}
   \vspace{\baselineskip}
 }{%
@@ -432,7 +470,7 @@
     {\heiti\zihao{-2}致\ \ \ \ \ \ \ 谢}
   \end{center}
   \vspace{\baselineskip}
-  \fangsong\zihao{-4}\setstretch{1.25}
+  \setstretch{1.25}\fangsong\zihao{-4}\selectfont
 }{}
 
 % ---- 与毕业设计（论文）相关的成果 (写作指南 1.3.10) ----
@@ -443,13 +481,22 @@
 \newenvironment{achievements}{%
   \chapter*{\hebutthesis@achievementtitle}
   \addcontentsline{toc}{chapter}{\hebutthesis@achievementtitle}
-  \zihao{5}\setstretch{1.25}
+  \setstretch{1.25}\zihao{5}\selectfont
 }{}
 
 \newcommand{\achievementcategory}[1]{%
   \par\vspace{6pt}
   {\songti\bfseries\zihao{-4}#1}
   \par\vspace{3pt}
+}
+
+% ---- 附录图表与公式编号 (写作指南 1.3.9) ----
+\AtBeginDocument{%
+  \apptocmd{\appendix}{%
+    \renewcommand{\thefigure}{\thechapter\arabic{figure}}%
+    \renewcommand{\thetable}{\thechapter\arabic{table}}%
+    \renewcommand{\theequation}{\thechapter\arabic{equation}}%
+  }{}{}%
 }
 
 % ---- tcolorbox ----
