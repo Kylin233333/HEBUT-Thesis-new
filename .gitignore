@@ -1,15 +1,58 @@
-# LaTeX auxiliary files
+# macOS 系统文件
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows / Office 临时文件
+Thumbs.db
+Desktop.ini
+~$*
+.~lock.*
+
+# LaTeX 中间产物
 *.aux
 *.bbl
 *.bcf
 *.blg
+*.brf
 *.fdb_latexmk
 *.fls
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.idx
+*.ilg
+*.ind
+*.lof
 *.log
+*.lot
+*.nav
+*.out
 *.run.xml
+*.snm
 *.synctex.gz
-*.xdv
+*.synctex(busy)
 *.toc
+*.vrb
+*.xdv
+*.lol
+*.acn
+*.acr
+*.alg
+*.thm
+*.xdy
+*.texpadtmp
+__latexindent_temp.tex
+
+# 编辑器临时文件
+*.swp
+*~
+*.bak
+
+# 本地构建目录
+/build/
 
 # PDF (optional, if you don't want to track generated PDFs)
 # *.pdf
