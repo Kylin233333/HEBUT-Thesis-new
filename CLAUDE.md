@@ -42,14 +42,14 @@ Key formatting encoded in the class:
 | Section | 黑体 三号, left, 段前段后12bp |
 | Subsection | 宋体 四号 bold, left, 段前段后6bp |
 | Subsubsection | 宋体 小四, left, 段前段后6bp |
-| Header | 宋体 五号 centered; from statement onward; front matter + body odd pages show `2027届本科...`, body even pages show thesis/design title |
+| Header | 宋体 五号 centered; statement shows `2027届本科...`; from abstract onward odd pages show type name, even pages show thesis/design title |
 | Footer | Times New Roman 五号 outer; Roman (i,ii,iii) in front matter, `-1-` format in body |
 | References | biblatex + biber, GB/T 7714-2025 (requires TeX Live 2026+), 五号/1.25×, labels left-aligned |
 | Footnotes | 宋体 小五, single spacing, circled numbers restart per page (body mark superscript) |
 | Captions | 五号, `\bicaption{中文}{English}` for bilingual figure/table captions; booktabs rules 1.5pt/1pt |
 | Math | Times-style math via `newtxmath` |
 
-Page styles defined: `frontmatter` (Roman, type-name header, no dash), `bodymatter` (odd pages type-name header, even pages title header, `-\thepage-` footer), `plain` (redefined by `\bodymatterpagenumbering` to match bodymatter), `statement` (type-name header, no page number).
+Page styles defined: `frontmatter` (Roman, odd pages type-name header, even pages title header, no dash), `bodymatter` (odd pages type-name header, even pages title header, `-\thepage-` footer), `plain` (front-matter style until redefined by `\bodymatterpagenumbering` to match bodymatter), `statement` (type-name header, no page number).
 
 ### Entry point: `HebutThesis_example.tex`
 

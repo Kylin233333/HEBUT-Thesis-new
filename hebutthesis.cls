@@ -288,7 +288,8 @@
 
 \fancypagestyle{frontmatter}{%
   \fancyhf{}
-  \fancyhead[C]{\hebutthesis@runhead}
+  \fancyhead[CE]{\songti\zihao{5}\hebutthesis@headertitletext}
+  \fancyhead[CO]{\hebutthesis@runhead}
   \fancyfoot[RO,LE]{\zihao{5}\thepage}
   \renewcommand{\headrulewidth}{0.5pt}
 }
@@ -303,7 +304,8 @@
 
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[C]{\hebutthesis@runhead}
+  \fancyhead[CE]{\songti\zihao{5}\hebutthesis@headertitletext}
+  \fancyhead[CO]{\hebutthesis@runhead}
   \fancyfoot[RO,LE]{\zihao{5}\thepage}
   \renewcommand{\headrulewidth}{0.5pt}
 }
