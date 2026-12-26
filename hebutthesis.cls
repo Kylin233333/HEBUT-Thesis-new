@@ -30,7 +30,7 @@
 \RequirePackage{fancyhdr}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage[font=small]{caption}
-\RequirePackage[backend=biber, style=gb7714-2015, sorting=none]{biblatex}
+\RequirePackage[backend=biber, style=gb7714-2025, sorting=none]{biblatex}
 \RequirePackage{parskip}
 \RequirePackage{subfig}
 \RequirePackage[export]{adjustbox}
