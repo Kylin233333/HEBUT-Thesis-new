@@ -479,6 +479,9 @@
   \end{center}
   \vspace{\baselineskip}
   \setstretch{1.25}\fangsong\zihao{-4}\selectfont
+  % 清除 center 环境对紧随其后首段首行缩进的抑制
+  \everypar{}%
+  \setlength{\parindent}{2em}%
 }{}
 
 % ---- 与毕业设计（论文）相关的成果 (写作指南 1.3.10) ----
